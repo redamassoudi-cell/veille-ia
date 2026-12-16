@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "_macros.html" import dots, tags %}
+{% block title %}{{ t.title_fr }} · {{ site_name }}{% endblock %}
+{% block content %}
+<article class="topic">
+  <p class="meta"><a href="/">‹ Revue du jour</a></p>
+  <div class="card-top">{{ tags(t) }} {% if t.kind == 'tool' %}<span class="tag tool">Outil</span>{% endif %} {{ dots(t.importance) }} <span class="meta">({{ t.importance }})</span></div>
+  <h1>{{ t.title_fr }}</h1>
+  <p class="meta">Mis à jour le {{ t.last_article_at|date_fr }} · {{ t.articles|length }} article{{ 's' if t.articles|length > 1 }}</p>
+  <div class="cols">
+    <div>
+      <p class="lead">{{ t.summary_fr }}</p>
+      {% if t.key_points %}<h2>Points clés</h2><ul>{% for k in t.key_points %}<li>{{ k }}</li>{% endfor %}</ul>{% endif %}
+      {% if t.why_it_matters %}<h2>Pourquoi c'est important</h2><p>{{ t.why_it_matters }}</p>{% endif %}
+    </div>
+    <aside>
+      <h2>Sources</h2>
+      <ul class="sources">
+      {% for a in t.articles|sort(attribute='published_at', reverse=True) %}
+        <li><a href="{{ a.url }}" rel="noopener nofollow" target="_blank">{{ a.source.name }} ↗</a><br><span class="meta">{{ a.language|upper }} · {{ a.published_at|short_date }} · {{ a.title|truncate(90) }}</span></li>
+      {% endfor %}
+      </ul>
+      {% if related %}<h2>Sujets proches</h2><ul class="list">{% for r in related %}<li><a href="/sujet/{{ r.slug }}">{{ r.title_fr }}</a></li>{% endfor %}</ul>{% endif %}
+    </aside>
+  </div>
+</article>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% macro dots(score) -%}
+<span class="dots" title="Importance {{ score }} sur 100" aria-label="Importance {{ score }} sur 100">{% for i in range(5) %}<span class="{{ 'on' if score >= (i+1)*20 - 10 else '' }}">●</span>{% endfor %}</span>
+{%- endmacro %}
+{% macro tags(t) -%}
+{% for th in t.themes %}<a class="tag" href="/archive?theme={{ th }}">{{ themes.get(th, th) }}</a>{% endfor %}
+{%- endmacro %}
+{% macro nsrc(t) -%}{% set n = t.articles|map(attribute='source_id')|unique|list|length %}{{ n }} source{{ 's' if n > 1 }}{%- endmacro %}

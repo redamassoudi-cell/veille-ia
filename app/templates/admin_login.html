@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Connexion · Administration{% endblock %}
+{% block content %}
+<h1>Administration</h1>
+{% if not configured %}<p class="alert">La variable ADMIN_PASSWORD n'est pas définie sur Railway : la connexion est désactivée.</p>{% endif %}
+{% if error %}<p class="alert" role="alert">{{ error }}</p>{% endif %}
+<form method="post" action="/admin/login" class="stack">
+  <label for="pw">Mot de passe</label>
+  <input id="pw" type="password" name="password" autocomplete="current-password" required>
+  <button>Se connecter</button>
+</form>
+{% endblock %}

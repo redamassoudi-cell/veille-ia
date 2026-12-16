@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "_macros.html" import dots, tags %}
+{% block title %}Archive · {{ site_name }}{% endblock %}
+{% block content %}
+<h1>Archive</h1>
+<form class="search" method="get" action="/archive" role="search">
+  <label for="q" class="sr">Mot clé</label>
+  <input id="q" name="q" value="{{ q }}" placeholder="Rechercher un sujet, un modèle, une entreprise…">
+  <label for="theme" class="sr">Thème</label>
+  <select id="theme" name="theme"><option value="">Tous les thèmes</option>{% for k, v in themes.items() %}<option value="{{ k }}" {{ 'selected' if theme == k }}>{{ v }}</option>{% endfor %}</select>
+  <button>Rechercher</button>
+</form>
+<p class="meta">{{ total }} résultat{{ 's' if total != 1 }}</p>
+<ul class="cards">
+{% for t in rows %}
+  <li class="card"><div class="card-top">{{ tags(t) }} {{ dots(t.importance) }} <span class="meta">{{ t.last_article_at|short_date }}</span></div>
+  <h3><a href="/sujet/{{ t.slug }}">{{ t.title_fr }}</a></h3><p>{{ t.summary_fr|truncate(260) }}</p></li>
+{% endfor %}
+</ul>
+<nav class="pager">{% if page > 1 %}<a href="?q={{ q|urlencode }}&theme={{ theme }}&page={{ page-1 }}">‹ Précédent</a>{% endif %}
+{% if total > page*20 %}<a href="?q={{ q|urlencode }}&theme={{ theme }}&page={{ page+1 }}">Suivant ›</a>{% endif %}</nav>
+{% if digests %}<h2>Revues publiées</h2><ul class="list">{% for d in digests %}<li><a href="/revue/{{ d.period_start.isoformat() }}">{{ d.period_start|date_fr|capitalize }}</a></li>{% endfor %}</ul>{% endif %}
+{% endblock %}

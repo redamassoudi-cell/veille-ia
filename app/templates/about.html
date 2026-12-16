@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Méthode · {{ site_name }}{% endblock %}
+{% block content %}
+<h1>Méthode</h1>
+<p>Toutes les deux heures, l'agent lit les flux publics des sources ci-dessous (flux RSS et API officielles, en respectant leurs fichiers robots.txt). Un modèle d'IA (Claude, d'Anthropic) écarte ce qui ne concerne pas l'IA, classe chaque article par thème et lui attribue un score d'importance. Les articles qui traitent du même événement sont regroupés en un sujet, puis résumés en français avec des liens vers les articles d'origine. Chaque matin à 7 h, la revue retient les sujets les plus importants des 36 dernières heures.</p>
+<p>Les résumés sont générés automatiquement et peuvent contenir des erreurs : référez vous toujours aux sources citées. Aucun article n'est republié en intégralité.</p>
+<h2>Sources suivies</h2>
+<ul class="list">{% for s in sources %}<li><a href="{{ s.site_url }}" rel="noopener nofollow" target="_blank">{{ s.name }}</a> <span class="meta">{{ s.language|upper }} · {{ 'outils' if s.category == 'tools' else 'actualité' }}</span></li>{% endfor %}</ul>
+{% endblock %}

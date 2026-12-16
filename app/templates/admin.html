@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Administration · {{ site_name }}{% endblock %}
+{% block content %}
+<h1>Administration</h1>
+{% if not has_key %}<p class="alert">ANTHROPIC_API_KEY n'est pas définie : la collecte fonctionne mais le tri et les résumés sont à l'arrêt.</p>{% endif %}
+<div class="kpis">
+  <div><strong>{{ arts_24h }}</strong><span>articles collectés (24 h)</span></div>
+  <div><strong>{{ '%.2f'|format(cost_24h) }} $</strong><span>coût IA 24 h (plafond {{ budget }} $)</span></div>
+  <div><strong>{{ calls_24h }}</strong><span>appels IA (24 h)</span></div>
+  <div><strong>{{ review|length }}</strong><span>sujets à relire</span></div>
+</div>
+
+<h2>Lancer une tâche</h2>
+<div class="actions">
+{% for task, label in [('full_cycle', 'Cycle complet et publication immédiate'), ('collect', 'Collecter'), ('process', 'Trier et résumer'), ('compose', 'Composer la revue du jour'), ('publish', 'Publier les revues échues')] %}
+  <form method="post" action="/admin/run/{{ task }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button>{{ label }}</button></form>
+{% endfor %}
+</div>
+<p class="meta">Les tâches tournent en arrière plan ; rafraîchis la page pour suivre l'historique. Prochaines exécutions : {% for j in jobs %}{{ j.id }} {{ j.next|date_fr }}{{ ' · ' if not loop.last }}{% endfor %}</p>
+
+<h2>Revue en relecture</h2>
+{% if draft %}
+<div class="card">
+  <p><strong>Revue du {{ draft.period_start|date_fr }}</strong> · brouillon · publication automatique le {{ draft.scheduled_at|date_fr }}</p>
+  <div class="actions">
+    <form method="post" action="/admin/digest/{{ draft.id }}/publish"><input type="hidden" name="csrf" value="{{ csrf }}"><button>Publier maintenant</button></form>
+    <form method="post" action="/admin/digest/{{ draft.id }}/block"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="danger">Bloquer la publication</button></form>
+  </div>
+  {% if draft.intro_fr %}<p class="intro">{{ draft.intro_fr }}</p>{% endif %}
+  <ol class="admin-list">
+  {% for i in draft.items %}{% set t = i.topic %}
+    <li class="{{ 'muted' if t.status == 'hidden' }}"><span class="tag">{{ {'essential': 'Essentiel', 'theme': 'Thème', 'tools': 'Outil'}[i.section] }}</span> {{ t.importance }} · <a href="/sujet/{{ t.slug }}">{{ t.title_fr }}</a>
+      <details><summary>Modifier ou masquer</summary>
+        <form method="post" action="/admin/topic/{{ t.id }}/edit" class="stack"><input type="hidden" name="csrf" value="{{ csrf }}">
+          <label>Titre<input name="title" value="{{ t.title_fr }}"></label>
+          <label>Résumé<textarea name="summary" rows="5">{{ t.summary_fr }}</textarea></label>
+          <button>Enregistrer</button></form>
+        <form method="post" action="/admin/topic/{{ t.id }}/{{ 'show' if t.status == 'hidden' else 'hide' }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button>{{ 'Réafficher' if t.status == 'hidden' else 'Masquer ce sujet' }}</button></form>
+      </details></li>
+  {% endfor %}
+  </ol>
+</div>
+{% else %}<p>Aucune revue en brouillon. {% if last %}Dernière publiée : <a href="/revue/{{ last.period_start.isoformat() }}">{{ last.period_start|date_fr }}</a>.{% endif %}</p>{% endif %}
+
+{% if review %}
+<h2>Sujets signalés</h2>
+<ul class="admin-list">{% for t in review %}<li>{{ t.title_fr or t.slug }} · <span class="meta">{{ t.review_reason }}</span>
+  <details><summary>Corriger</summary><form method="post" action="/admin/topic/{{ t.id }}/edit" class="stack"><input type="hidden" name="csrf" value="{{ csrf }}">
+  <label>Titre<input name="title" value="{{ t.title_fr or '' }}"></label><label>Résumé<textarea name="summary" rows="5">{{ t.summary_fr or '' }}</textarea></label><button>Valider</button></form></details></li>{% endfor %}</ul>
+{% endif %}
+
+<h2>Exécutions récentes</h2>
+<table><thead><tr><th>Tâche</th><th>État</th><th>Début</th><th>Détails</th></tr></thead><tbody>
+{% for r in runs %}<tr><td>{{ r.task }}</td><td class="st-{{ r.status }}">{{ r.status }}</td><td>{{ r.started_at|date_fr }}</td><td class="meta">{{ r.error or r.stats }}</td></tr>{% endfor %}
+</tbody></table>
+
+<h2 id="sources">Sources</h2>
+<table><thead><tr><th>Nom</th><th>Type</th><th>État</th><th>7 j</th><th>Dernier succès</th><th></th></tr></thead><tbody>
+{% for s in sources %}<tr><td><a href="{{ s.site_url }}" rel="noopener" target="_blank">{{ s.name }}</a><br><span class="meta">{{ s.language|upper }} · {{ s.category }}{% if s.last_error %} · {{ s.last_error|truncate(80) }}{% endif %}</span></td>
+<td>{{ s.type }}</td><td class="st-{{ s.status }}">{{ s.status }}</td><td>{{ counts.get(s.id, 0) }}</td><td>{{ s.last_success_at|date_fr }}</td>
+<td><form method="post" action="/admin/sources/{{ s.id }}/toggle"><input type="hidden" name="csrf" value="{{ csrf }}"><button>{{ 'Activer' if s.status == 'suspended' else 'Suspendre' }}</button></form></td></tr>{% endfor %}
+</tbody></table>
+<details><summary>Ajouter une source RSS</summary>
+<form method="post" action="/admin/sources/add" class="stack"><input type="hidden" name="csrf" value="{{ csrf }}">
+  <label>Nom<input name="name" required></label>
+  <label>URL du flux (https)<input name="feed_url" type="url" required></label>
+  <label>Langue<select name="language"><option value="en">Anglais</option><option value="fr">Français</option></select></label>
+  <label>Catégorie<select name="category"><option value="news">Actualité</option><option value="tools">Outils</option></select></label>
+  <label class="row"><input type="checkbox" name="tos_checked" value="1"> J'ai vérifié les conditions d'utilisation de cette source</label>
+  <button>Ajouter</button></form></details>
+
+<form method="post" action="/admin/logout" class="logout"><input type="hidden" name="csrf" value="{{ csrf }}"><button>Se déconnecter</button></form>
+{% endblock %}

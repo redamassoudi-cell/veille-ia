@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% from "_macros.html" import dots, tags %}
+{% block title %}Outils IA · {{ site_name }}{% endblock %}
+{% block content %}
+<h1>Outils IA</h1>
+<p class="intro">Nouveaux outils, applications, modèles ouverts et dépôts repérés par l'agent (Product Hunt, Show HN, Hugging Face, GitHub, presse).</p>
+<ul class="grid">
+{% for t in rows %}
+  <li class="card small"><div class="card-top">{{ dots(t.importance) }} <span class="meta">{{ t.last_article_at|short_date }}</span></div>
+  <h3><a href="/sujet/{{ t.slug }}">{{ t.title_fr }}</a></h3><p>{{ t.summary_fr|truncate(220) }}</p>
+  <p class="meta">{% for a in t.articles[:1] %}<a href="{{ a.url }}" rel="noopener nofollow" target="_blank">Voir l'outil ↗</a>{% endfor %}</p></li>
+{% else %}<li>Aucun outil pour l'instant.</li>{% endfor %}
+</ul>
+<nav class="pager">{% if page > 1 %}<a href="?page={{ page-1 }}">‹ Précédent</a>{% endif %}{% if total > page*24 %}<a href="?page={{ page+1 }}">Suivant ›</a>{% endif %}</nav>
+{% endblock %}

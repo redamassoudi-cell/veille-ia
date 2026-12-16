@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% from "_macros.html" import dots, tags, nsrc %}
+{% block title %}Revue IA du {{ d.period_start|date_fr }} · {{ site_name }}{% endblock %}
+{% block content %}
+<section class="head">
+  <h1>{{ d.period_start|date_fr|capitalize }}</h1>
+  <p class="meta">Publiée le {{ d.published_at|date_fr }} · {{ d.items|length }} sujets · {{ d.articles_count }} articles analysés</p>
+  {% if d.intro_fr %}<p class="intro">{{ d.intro_fr }}</p>{% endif %}
+</section>
+
+{% if sec.essential %}
+<section aria-labelledby="ess">
+  <h2 id="ess" class="kicker">L'essentiel</h2>
+  <ol class="cards">
+  {% for i in sec.essential %}{% set t = i.topic %}
+    <li class="card">
+      <div class="card-top"><span class="rank">{{ loop.index }}</span> {{ tags(t) }} {% if i.is_update %}<span class="tag upd">Mise à jour</span>{% endif %} {{ dots(t.importance) }}</div>
+      <h3><a href="/sujet/{{ t.slug }}">{{ t.title_fr }}</a></h3>
+      <p>{{ t.summary_fr }}</p>
+      <p class="meta">{{ nsrc(t) }} · <a href="/sujet/{{ t.slug }}">Lire le détail ›</a></p>
+    </li>
+  {% endfor %}
+  </ol>
+</section>
+{% endif %}
+
+{% if sec.tools %}
+<section aria-labelledby="tools">
+  <h2 id="tools" class="kicker">Outils IA à essayer</h2>
+  <ul class="grid">
+  {% for i in sec.tools %}{% set t = i.topic %}
+    <li class="card small">
+      <h3><a href="/sujet/{{ t.slug }}">{{ t.title_fr }}</a></h3>
+      <p>{{ t.summary_fr|truncate(220) }}</p>
+      <p class="meta">{% for a in t.articles[:1] %}<a href="{{ a.url }}" rel="noopener nofollow" target="_blank">Voir l'outil ↗</a>{% endfor %}</p>
+    </li>
+  {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{% if sec.by_theme %}
+<section aria-labelledby="th">
+  <h2 id="th" class="kicker">Par thème</h2>
+  {% for slug, items in sec.by_theme.items() %}
+  <h3 class="theme-h">{{ themes[slug] }}</h3>
+  <ul class="list">
+    {% for i in items %}{% set t = i.topic %}
+    <li><a href="/sujet/{{ t.slug }}">{{ t.title_fr }}</a> {{ dots(t.importance) }} <span class="meta">{{ nsrc(t) }}</span></li>
+    {% endfor %}
+  </ul>
+  {% endfor %}
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "_macros.html" import tags %}
+{% block content %}
+<section class="head">
+  <h1>Première revue en préparation</h1>
+  <p class="intro">L'agent collecte les sources et rédige les premiers résumés. La revue quotidienne paraît chaque matin à 7 h (heure de Paris).</p>
+</section>
+{% if recent %}
+<h2 class="kicker">Derniers sujets analysés</h2>
+<ul class="cards">
+{% for t in recent %}
+  <li class="card"><div class="card-top">{{ tags(t) }}</div><h3><a href="/sujet/{{ t.slug }}">{{ t.title_fr }}</a></h3><p>{{ t.summary_fr }}</p></li>
+{% endfor %}
+</ul>
+{% endif %}
+{% endblock %}

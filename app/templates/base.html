@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ site_name }}{% endblock %}</title>
+<meta name="description" content="Revue quotidienne de l'actualité et des outils de l'intelligence artificielle, en français.">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="alternate" type="application/rss+xml" title="{{ site_name }}" href="/feed.xml">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/">{{ site_name }}</a>
+    <nav aria-label="Navigation principale">
+      <a href="/">Revue</a>
+      <a href="/outils">Outils IA</a>
+      <a href="/archive">Archive</a>
+      <a href="/a-propos">Méthode</a>
+      <a href="/feed.xml">RSS</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+{% block content %}{% endblock %}
+</main>
+<footer class="foot wrap">
+  <p>Revue générée automatiquement avec l'aide de l'IA (Claude) à partir de sources publiques citées. Chaque sujet renvoie vers ses articles d'origine. <a href="/a-propos">Méthode et sources</a>.</p>
+</footer>
+</body>
+</html>
