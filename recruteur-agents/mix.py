@@ -40,7 +40,7 @@ for i, t in enumerate(np.arange(T0, DUR - 1, B / 2)):
         n(t, 'marimba', [c[2], c[4], c[3], c[4], c[2] + 12, c[4], c[3], c[4]][k], .5, .5 if k % 4 == 0 else .34, -.35, .55)
     if (on(t, s('c'), s('d') - .9) or on(t, s('e'), s('h') - .6) or on(t, s('i'), e('i') + .4)) and k in (0, 3, 6):
         n(t, 'cellos_pizz', c[0], .6, .6, .2, .62)
-    if on(t, cue('e', 3), s('h') - .6) or on(t, cue('i', 1), e('i') + .4):
+    if on(t, cue('e', 4), s('h') - .6) or on(t, cue('i', 1), e('i') + .4):
         n(t, 'harp', c[[1, 2, 3, 4, 2, 3, 4, 3][k]] + 12, 1.2, .42, .4, .5)
     if on(t, s('h') - .6, s('i')) and k % 2 == 0: n(t, 'marimba', c[0] + 12, .3, .3, -.2, .4)
 for t in np.arange(T0, DUR, bar):

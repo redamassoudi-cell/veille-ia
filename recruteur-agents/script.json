@@ -1,12 +1,87 @@
 [
-{"id":"a","gap":0.9,"chunks":["Et si votre prochain recruteur s'intéressait autant à vos agents IA qu'à vous ?"]},
-{"id":"b","gap":1.8,"chunks":["Longtemps, on a recruté sur un diplôme."]},
-{"id":"c","gap":0.5,"chunks":["Puis sur des compétences.","C'est la première vague.","Aujourd'hui, 70 % des employeurs disent recruter ainsi."]},
-{"id":"d","gap":0.7,"chunks":["Mais moins d'une embauche sur 700 a réellement changé.","Le discours avance vite, l'exécution traîne."]},
-{"id":"e","gap":1.2,"chunks":["La deuxième vague commence à peine.","Prenez deux professionnels, avec les mêmes compétences.","Ce qui les sépare, c'est ce qu'ils construisent autour :","des agents, des workflows, un écosystème."]},
-{"id":"f","gap":0.5,"chunks":["C'est ce que j'appelle le patrimoine professionnel augmenté.","On ne dit plus seulement « je sais faire »,","mais « j'ai construit un système qui fait »."]},
-{"id":"g","gap":1.2,"chunks":["Troisième vague : l'équipe d'une seule personne.","Plus d'une startup sur trois est déjà créée par un fondateur seul."]},
-{"id":"h","gap":1.0,"chunks":["Et l'écart reste immense.","Dans l'informatique, l'IA pourrait couvrir 94 % des tâches.","Elle en couvre 33 %.","L'écart se referme vite."]},
-{"id":"i","gap":1.0,"chunks":["Alors nous, professionnels RH, sommes nous prêts","à voir ce patrimoine, à l'évaluer, à le valoriser ?"]},
-{"id":"j","gap":1.3,"chunks":["Et vous, qu'êtes vous en train de construire ?"]}
+ {
+  "id": "a",
+  "gap": 0.9,
+  "chunks": [
+   "Et si votre recruteur s'intéressait autant à vos agents IA qu'à vous ?"
+  ]
+ },
+ {
+  "id": "b",
+  "gap": 1.8,
+  "chunks": [
+   "Longtemps, on a recruté sur un diplôme."
+  ]
+ },
+ {
+  "id": "c",
+  "gap": 0.5,
+  "chunks": [
+   "Puis sur des compétences.",
+   "C'est la première vague.",
+   "Aujourd'hui, 70 % des employeurs disent recruter ainsi."
+  ]
+ },
+ {
+  "id": "d",
+  "gap": 0.7,
+  "chunks": [
+   "Mais moins d'une embauche sur 700 a réellement changé.",
+   "Le discours avance vite, l'exécution traîne."
+  ]
+ },
+ {
+  "id": "e",
+  "gap": 1.2,
+  "chunks": [
+   "La deuxième vague commence à peine.",
+   "Prenez deux professionnels, avec les mêmes compétences.",
+   "Ce qui les sépare,",
+   "c'est ce qu'ils construisent autour de ce qu'ils savent :",
+   "des agents, des workflows, un écosystème."
+  ]
+ },
+ {
+  "id": "f",
+  "gap": 0.5,
+  "chunks": [
+   "C'est ce que j'appelle le patrimoine professionnel augmenté.",
+   "On ne dit plus seulement « je sais faire »,",
+   "mais « je construis un système qui fait »."
+  ]
+ },
+ {
+  "id": "g",
+  "gap": 1.2,
+  "chunks": [
+   "Troisième vague : l'équipe d'une seule personne.",
+   "Des solo entrepreneurs.",
+   "Plus d'une startup sur trois est déjà créée par un fondateur seul."
+  ]
+ },
+ {
+  "id": "h",
+  "gap": 1.0,
+  "chunks": [
+   "Et l'écart reste immense.",
+   "Dans l'informatique, l'IA pourrait couvrir 94 % des tâches.",
+   "Elle n'en couvre que 33 %.",
+   "L'écart se referme vite."
+  ]
+ },
+ {
+  "id": "i",
+  "gap": 1.0,
+  "chunks": [
+   "Alors nous, professionnels RH, sommes nous prêts",
+   "à voir ce patrimoine, à l'évaluer, à le valoriser ?"
+  ]
+ },
+ {
+  "id": "j",
+  "gap": 1.3,
+  "chunks": [
+   "Et vous, qu'êtes vous en train de construire ?"
+  ]
+ }
 ]

@@ -19,8 +19,8 @@ const T = {
   D: [[REVEAL + .5, 0], [S('c') + .1, G.D.len]],
   C: [[S('c') + .1, 0], [cue('c', 1) + .75, 9.4], [S('e') - .1, 9.4], [cue('e', 1) - .1, CP]],
   C2: [[cue('e', 1) + .9, 0], [cue('e', 2) + 1.6, G.C2.len]],
-  A: [[cue('e', 1) + .9, 0], [cue('e', 2) + .6, len('A', 14.6, 18.5)], [cue('e', 3) - .2, len('A', 17, 18.5)], [cue('e', 3) + 1.4, LW], [E('e') + .2, LL], [cue('f', 2) + .1, G.A.len]],
-  S: [[S('g') - .6, 0], [S('g') + .9, 3.4], [cue('g', 1) + .4, 9.8], [E('g') - .8, G.S.len]],
+  A: [[cue('e', 1) + .9, 0], [cue('e', 2) + .6, len('A', 14.6, 18.5)], [cue('e', 4) - .2, len('A', 17, 18.5)], [cue('e', 4) + 1.4, LW], [E('e') + .2, LL], [cue('f', 2) + .1, G.A.len]],
+  S: [[S('g') - .6, 0], [S('g') + .9, 3.4], [cue('g', 2) + .4, 9.8], [E('g') - .8, G.S.len]],
   H: [[S('i') - .5, 0], [cue('i', 1) + .3, 6.2], [E('i') + .1, G.H.len]],
   V: [[S('j') + .1, 0], [END + 1.4, G.V.len]],
 };
@@ -48,9 +48,9 @@ const SH = [
   [S('d') - .65, 1.2, t => cam(17.4, 27.3, 8.7 - .15 * seg(t, S('d'), E('d')), 7.9, 0, 0, 0)],
   [S('e') - 1.0, 1.4, t => cam(13.1, 21.2, 8, 5.6, 46, lerp(-14, 8, seg(t, S('e') - 1, cue('e', 1) + 1)), 22)],
   [cue('e', 1) + .4, 1.8, t => cam(9.9, 19.1, 17.6, 6.5, 14, 0, 5)],
-  [cue('e', 3) - .5, 1.3, t => { const p = tipAvg('A', t); return cam(p[0] - .8, p[1], 8.4, 6.4, 28, 10, 14); }],
+  [cue('e', 4) - .5, 1.3, t => { const p = tipAvg('A', t); return cam(p[0] - .8, p[1], 8.4, 6.4, 28, 10, 14); }],
   [E('e') - .1, 1.7, t => cam(11, 8.5, lerp(11.2, 10.4, seg(t, LOOPIN, S('g'))), 10, lerp(26, 0, ss(seg(t, LOOPIN, CLOSE))), lerp(-12, 0, ss(seg(t, LOOPIN, CLOSE))), lerp(12, 0, ss(seg(t, LOOPIN, CLOSE))))],
-  [S('g') - 1.1, 1.5, t => { const k = ss(seg(t, S('g') + .4, cue('g', 1) + .8)); return cam(lerp(7.4, 11.3, k), 16.5, lerp(11.6, 17, k), 6.4, 14, lerp(-5, 2, k), 7); }],
+  [S('g') - 1.1, 1.5, t => { const k = ss(seg(t, S('g') + .4, cue('g', 2) + .8)); return cam(lerp(7.4, 11.3, k), 16.5, lerp(11.6, 17, k), 6.4, 14, lerp(-5, 2, k), 7); }],
   [S('h') - 1.1, 1.6, t => cam(18.3, 7.9, 9.4, 8.7, 0, 0, 0)],
   [S('i') - .75, 1.5, t => cam(5.2, lerp(11, 8.6, ss(seg(t, S('i'), cue('i', 1) + .6))), 8.6, 7.4, 22, 6, 10)],
   [cue('i', 1) + .5, 2.4, t => ({ ...cam(11, TALL ? 15.6 : 16.6, 25, 26.5, 20, lerp(-7, 3, seg(t, cue('i', 1), S('j'))), 4) })],
@@ -235,9 +235,9 @@ const CR = '#F6EEE0', GD = '#CC9E5C';
 const OPEN = TALL ? { x: 540, y: 830, R: 455, fs: 80, lh: 98 } : { x: 540, y: 540, R: 462, fs: 78, lh: 94 };
 const O45 = OPEN.R * Math.SQRT1_2, DOT0 = [OPEN.x + O45, OPEN.y - O45];
 function opening(t, dot = 1) {
-  ground(); loopRing(OPEN.x, OPEN.y, OPEN.R, t, lerp(.35, 1, eo(seg(t, 0, 2.2)))); const ls = [['Et si', 'votre'], ['prochain', 'recruteur'], ['s\'intéressait', 'autant'], ['à vos', '*agents IA'], ['qu\'à vous', '?']];
-  const n = 10; let i = 0; const y0 = OPEN.y - 2 * OPEN.lh + OPEN.fs * .36;
-  ls.forEach((l, r) => { q.font = `800 ${OPEN.fs}px Inter`; q.letterSpacing = '-1.5px'; const sp = OPEN.fs * .24, ws = l.map(w => q.measureText(w.replace('*', '')).width), tot = ws.reduce((a, b) => a + b) + sp; let x = OPEN.x - tot / 2; q.letterSpacing = '0px';
+  ground(); loopRing(OPEN.x, OPEN.y, OPEN.R, t, lerp(.35, 1, eo(seg(t, 0, 2.2)))); const ls = [['Et si', 'votre'], ['recruteur'], ['s\'intéressait', 'autant'], ['à vos', '*agents IA'], ['qu\'à vous', '?']];
+  const n = 9; let i = 0; const y0 = OPEN.y - 2 * OPEN.lh + OPEN.fs * .36;
+  ls.forEach((l, r) => { q.font = `800 ${OPEN.fs}px Inter`; q.letterSpacing = '-1.5px'; const sp = OPEN.fs * .24, ws = l.map(w => q.measureText(w.replace('*', '')).width), tot = ws.reduce((a, b) => a + b) + sp * (l.length - 1); let x = OPEN.x - tot / 2; q.letterSpacing = '0px';
     l.forEach((w, j) => { const a0 = S('a') - .35 + (E('a') - S('a') - .5) * i / n, k = seg(t, a0, a0 + .35); i++; st(w.replace('*', ''), x, y0 + r * OPEN.lh + (1 - eo(k)) * 26, `800 ${OPEN.fs}px Inter`, w[0] === '*' ? GD : CR, { a: k, ls: -1.5 }); x += ws[j] + sp; }); });
   if (dot) gold(...DOT0, 25, t);
 }

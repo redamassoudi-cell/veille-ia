@@ -1,4 +1,5 @@
 out/
 stills/
-voice/
+voice/temoin/
+voice/*.wav
 *.mp4
