@@ -114,8 +114,12 @@ for l in L:
     v = X.compress(X.hp(v, 75), .18, 3); v *= .13 / (np.sqrt(np.mean(v[np.abs(v) > .02] ** 2)) + 1e-9); X.add(voix, v, L[l][0], .8); has = True
 if has:
     from scipy.ndimage import uniform_filter1d
-    g = np.clip(uniform_filter1d((np.abs(voix).max(1) > .01).astype(np.float32), int(.35 * SR)) * 2.5, 0, 1)[:, None]
-    mus *= 1 - .62 * g; fx *= 1 - .4 * g
+    # la musique s'efface des que la parole commence (anticipation .25 s) et se creuse dans la bande des consonnes
+    act = np.convolve((np.abs(voix).max(1)[::480] > .01).astype(np.float32), np.ones(61), 'same') > 0
+    g = np.interp(np.arange(N), np.arange(len(act)) * 480, np.clip(uniform_filter1d(act.astype(np.float32), 25), 0, 1))[:, None].astype(np.float32)
+    for c in (0, 1): mus[:, c] -= .65 * g[:, 0] * X.bp(mus[:, c], 500, 4500)
+    mus *= 1 - .85 * g; fx *= 1 - .84 * g
+    sp = g[:, 0] > .99; print('voix / fond pendant la parole (dB) :', round(20 * np.log10(rms(voix[sp]) / rms((mus + fx)[sp])), 1))
 out = mus + fx + voix
 for c in (0, 1): out[:, c] = X.hp(out[:, c], 38)
 f = int(1.4 * SR); out[-f:] *= (np.linspace(1, 0, f) ** 1.5)[:, None]
