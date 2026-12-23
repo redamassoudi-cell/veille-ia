@@ -1,0 +1,91 @@
+1
+00:00:00,600 --> 00:00:05,705
+Et si votre prochain recruteur s'intéressait autant à vos agents IA qu'à vous ?
+
+2
+00:00:07,200 --> 00:00:10,042
+Longtemps, on a recruté sur un diplôme.
+
+3
+00:00:10,200 --> 00:00:11,946
+Puis sur des compétences.
+
+4
+00:00:11,946 --> 00:00:13,636
+C'est la première vague.
+
+5
+00:00:13,636 --> 00:00:17,771
+Aujourd'hui, 70 % des employeurs disent recruter ainsi.
+
+6
+00:00:18,000 --> 00:00:21,162
+Mais moins d'une embauche sur 700 a réellement changé.
+
+7
+00:00:21,162 --> 00:00:24,497
+Le discours avance vite, l'exécution traîne.
+
+8
+00:00:25,200 --> 00:00:27,477
+La deuxième vague commence à peine.
+
+9
+00:00:27,477 --> 00:00:30,864
+Prenez deux professionnels, avec les mêmes compétences.
+
+10
+00:00:30,864 --> 00:00:34,306
+Ce qui les sépare, c'est ce qu'ils construisent autour :
+
+11
+00:00:34,306 --> 00:00:37,616
+des agents, des workflows, un écosystème.
+
+12
+00:00:37,800 --> 00:00:40,761
+C'est ce que j'appelle le patrimoine professionnel augmenté.
+
+13
+00:00:40,761 --> 00:00:42,959
+On ne dit plus seulement « je sais faire »,
+
+14
+00:00:42,959 --> 00:00:45,902
+mais « j'ai construit un système qui fait ».
+
+15
+00:00:46,800 --> 00:00:49,881
+Troisième vague : l'équipe d'une seule personne.
+
+16
+00:00:49,881 --> 00:00:54,688
+Plus d'une startup sur trois est déjà créée par un fondateur seul.
+
+17
+00:00:55,200 --> 00:00:57,168
+Et l'écart reste immense.
+
+18
+00:00:57,168 --> 00:01:01,295
+Dans l'informatique, l'IA pourrait couvrir 94 % des tâches.
+
+19
+00:01:01,295 --> 00:01:02,945
+Elle en couvre 33 %.
+
+20
+00:01:02,945 --> 00:01:05,550
+L'écart se referme vite.
+
+21
+00:01:06,000 --> 00:01:08,951
+Alors nous, professionnels RH, sommes nous prêts
+
+22
+00:01:08,951 --> 00:01:12,765
+à voir ce patrimoine, à l'évaluer, à le valoriser ?
+
+23
+00:01:13,800 --> 00:01:16,590
+Et vous, qu'êtes vous en train de construire ?

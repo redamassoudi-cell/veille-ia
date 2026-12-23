@@ -1,0 +1,187 @@
+{
+ "B": 0.6,
+ "L": {
+  "a": [
+   0.6,
+   5.005
+  ],
+  "b": [
+   7.2,
+   9.342
+  ],
+  "c": [
+   10.2,
+   17.071
+  ],
+  "d": [
+   18.0,
+   23.797
+  ],
+  "e": [
+   25.2,
+   36.916
+  ],
+  "f": [
+   37.8,
+   45.202
+  ],
+  "g": [
+   46.8,
+   53.988
+  ],
+  "h": [
+   55.2,
+   64.85
+  ],
+  "i": [
+   66.0,
+   72.065
+  ],
+  "j": [
+   73.8,
+   75.89
+  ]
+ },
+ "C": [
+  {
+   "t0": 0.6,
+   "t1": 5.705,
+   "text": "Et si votre prochain recruteur s'intéressait autant à vos agents IA qu'à vous ?",
+   "line": "a"
+  },
+  {
+   "t0": 7.2,
+   "t1": 10.042,
+   "text": "Longtemps, on a recruté sur un diplôme.",
+   "line": "b"
+  },
+  {
+   "t0": 10.2,
+   "t1": 11.946,
+   "text": "Puis sur des compétences.",
+   "line": "c"
+  },
+  {
+   "t0": 11.946,
+   "t1": 13.636,
+   "text": "C'est la première vague.",
+   "line": "c"
+  },
+  {
+   "t0": 13.636,
+   "t1": 17.771,
+   "text": "Aujourd'hui, 70 % des employeurs disent recruter ainsi.",
+   "line": "c"
+  },
+  {
+   "t0": 18.0,
+   "t1": 21.162,
+   "text": "Mais moins d'une embauche sur 700 a réellement changé.",
+   "line": "d"
+  },
+  {
+   "t0": 21.162,
+   "t1": 24.497,
+   "text": "Le discours avance vite, l'exécution traîne.",
+   "line": "d"
+  },
+  {
+   "t0": 25.2,
+   "t1": 27.477,
+   "text": "La deuxième vague commence à peine.",
+   "line": "e"
+  },
+  {
+   "t0": 27.477,
+   "t1": 30.864,
+   "text": "Prenez deux professionnels, avec les mêmes compétences.",
+   "line": "e"
+  },
+  {
+   "t0": 30.864,
+   "t1": 34.306,
+   "text": "Ce qui les sépare, c'est ce qu'ils construisent autour :",
+   "line": "e"
+  },
+  {
+   "t0": 34.306,
+   "t1": 37.616,
+   "text": "des agents, des workflows, un écosystème.",
+   "line": "e"
+  },
+  {
+   "t0": 37.8,
+   "t1": 40.761,
+   "text": "C'est ce que j'appelle le patrimoine professionnel augmenté.",
+   "line": "f"
+  },
+  {
+   "t0": 40.761,
+   "t1": 42.959,
+   "text": "On ne dit plus seulement « je sais faire »,",
+   "line": "f"
+  },
+  {
+   "t0": 42.959,
+   "t1": 45.902,
+   "text": "mais « j'ai construit un système qui fait ».",
+   "line": "f"
+  },
+  {
+   "t0": 46.8,
+   "t1": 49.881,
+   "text": "Troisième vague : l'équipe d'une seule personne.",
+   "line": "g"
+  },
+  {
+   "t0": 49.881,
+   "t1": 54.688,
+   "text": "Plus d'une startup sur trois est déjà créée par un fondateur seul.",
+   "line": "g"
+  },
+  {
+   "t0": 55.2,
+   "t1": 57.168,
+   "text": "Et l'écart reste immense.",
+   "line": "h"
+  },
+  {
+   "t0": 57.168,
+   "t1": 61.295,
+   "text": "Dans l'informatique, l'IA pourrait couvrir 94 % des tâches.",
+   "line": "h"
+  },
+  {
+   "t0": 61.295,
+   "t1": 62.945,
+   "text": "Elle en couvre 33 %.",
+   "line": "h"
+  },
+  {
+   "t0": 62.945,
+   "t1": 65.55,
+   "text": "L'écart se referme vite.",
+   "line": "h"
+  },
+  {
+   "t0": 66.0,
+   "t1": 68.951,
+   "text": "Alors nous, professionnels RH, sommes nous prêts",
+   "line": "i"
+  },
+  {
+   "t0": 68.951,
+   "t1": 72.765,
+   "text": "à voir ce patrimoine, à l'évaluer, à le valoriser ?",
+   "line": "i"
+  },
+  {
+   "t0": 73.8,
+   "t1": 76.59,
+   "text": "Et vous, qu'êtes vous en train de construire ?",
+   "line": "j"
+  }
+ ],
+ "END": 77.4,
+ "DUR": 85.2
+}
